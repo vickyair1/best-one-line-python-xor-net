@@ -5,6 +5,14 @@ differences; executed, it prints the learned truth table and an ASCII
 map of its own decision boundary. This program only emits the line --
 the gate assert below keeps the emitted text a single line inside the
 competition's 1-500 character limit.
+
+How the line works:
+Training uses finite differences: each of the nine weights is nudged by
++0.01, the increase in squared error is measured, and the weight steps
+downhill proportionally, repeated 400 times until XOR is learned. The
+drawing then samples the trained network on a 12x12 grid over the input
+square, printing '#' where the output exceeds 0.5 and '.' elsewhere, so
+the curved boundary separating the XOR corners becomes visible.
 """
 
 import os
